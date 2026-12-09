@@ -1,0 +1,19 @@
+name: Build PsKbd
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - run: nuget restore packages.config -PackagesDirectory packages
+      - run: msbuild PsKbd.vcxproj /p:Configuration=Release /p:Platform=x64
+      - name: Grab devcon
+        shell: pwsh
+        run: |
+          $d = Get-ChildItem packages -Recurse -Filter devcon.exe | Where-Object FullName -match 'x64' | Select-Object -First 1
+          if ($d) { Copy-Item $d.FullName x64\Release\ } else { Write-Warning "devcon.exe not found" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PsKbd
+          path: x64/Release/
