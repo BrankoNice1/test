@@ -17,9 +17,9 @@ DefaultDestDir=13
 PsKbd.sys=1
 
 [Manufacturer]
-%Mfg%=Models,NTamd64
+%Mfg%=Models,NTamd64.10.0...16299
 
-[Models.NTamd64]
+[Models.NTamd64.10.0...16299]
 %Desc%=PsKbd,Root\PsKbd
 
 [PsKbd.NT]
