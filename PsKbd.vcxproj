@@ -36,6 +36,7 @@
   <ItemGroup>
     <ClCompile Include="PsKbd.c" />
     <Inf Include="PsKbd.inf" />
+    <FilesToPackage Include="$(TargetPath)" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>
